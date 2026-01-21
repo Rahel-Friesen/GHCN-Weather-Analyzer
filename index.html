@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GHCN Weather Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <h2>Filter</h2>
+            <div class="filter-group">
+                <label for="lat">Breitengrad (Lat)</label>
+                <input type="number" id="lat" placeholder="z.B. 48.05">
+            </div>
+            <div class="filter-group">
+                <label for="lon">Längengrad (Lon)</label>
+                <input type="number" id="lon" placeholder="z.B. 8.45">
+            </div>
+            <div class="filter-group">
+                <label for="radius">Radius (km): <span id="radius-val">50</span></label>
+                <input type="range" id="radius" min="10" max="200" value="50">
+            </div>
+            <div class="filter-group">
+                <label>Zeitraum (Jahre)</label>
+                <div class="range-inputs">
+                    <input type="number" id="start-year" value="2000">
+                    <span>bis</span>
+                    <input type="number" id="end-year" value="2024">
+                </div>
+            </div>
+            <button id="btn-analyze" class="primary-btn">Analyse starten</button>
+            
+            <div id="status-box" class="status-box">
+                <span class="dot"></span> System bereit
+            </div>
+        </aside>
+
+        <main class="content">
+            <header>
+                <h1>GHCN Wetterdaten-Analyse</h1>
+            </header>
+            
+            <section class="visual-area">
+                <div id="map-container" class="card">
+                    <h3>Stationskarte</h3>
+                    <div id="map-placeholder">Hier wird die Leaflet-Karte geladen...</div>
+                </div>
+
+                <div id="chart-container" class="card">
+                    <h3>Temperaturverlauf (Min/Max)</h3>
+                    <canvas id="weatherChart"></canvas>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
